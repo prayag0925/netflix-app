@@ -1,0 +1,31 @@
+<%- include('header') %>
+
+<section class="hero">
+    <div class="content">
+        <h1>Unlimited movies, shows, and more</h1>
+        <p>Starts at ₹149. Cancel at any time.</p>
+        <p class="small">Ready to watch? Enter your email to create or restart your membership.</p>
+
+        <div class="email">
+            <input type="email" placeholder="Email address">
+            <button>Get Started</button>
+        </div>
+    </div>
+</section>
+
+<section class="card-section">
+    <h2 class="trending">Trending Now</h2>
+
+    <div class="movie-card">
+        <% movies.map((m, i) => { %>
+
+            <a href="/movie/<%= m._id %>" class="card">
+                <img src="<%= m.thumbnail %>">
+                <div class="number"><%= i+1 %></div>
+            </a>
+
+        <% }) %>
+    </div>
+</section>
+
+<%- include('footer') %>

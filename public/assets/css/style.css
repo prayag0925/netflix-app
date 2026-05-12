@@ -1,0 +1,494 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    position: relative;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #E50914;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    background-image: url('https://assets.nflxext.com/ffe/siteui/vlv3/5bd3572a-0d1b-4228-aaa7-5b2dc45952b2/web/IN-en-20260413-TRIFECTA-perspective_4100808f-7dc6-4c78-8677-18db2989f7bc_large.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 600px;
+    border-bottom: 8px solid #222;
+}
+
+.content {
+    text-align: center;
+    padding-top: 150px;
+}
+
+.content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    max-width: 640px;
+    margin: 0 auto 16px;
+    line-height: 1.2;
+}
+
+.content p {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.content .small {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.email {
+    display: flex;
+    justify-content: center;
+}
+
+.email input {
+    width: 400px;
+    padding: 16px 18px;
+    font-size: 16px;
+    border: 1px solid #999;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border-radius: 3px 0 0 3px;
+    outline: none;
+}
+
+.email input::placeholder {
+    color: #aaa;
+}
+
+.email button {
+    background: #E50914;
+    border: none;
+    color: #fff;
+    padding: 16px 24px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 0 3px 3px 0;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.email button:hover {
+    background: #c40812;
+}
+
+/* ===== TRENDING SECTION ===== */
+.card-section {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.trending {
+    font-size: 28px;
+    font-weight: 700;
+    margin-left: 100px;
+    margin-bottom: 20px;
+}
+
+.movie-card {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 60px;
+}
+
+.card {
+    position: relative;
+    width: 180px;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.card:hover {
+    transform: scale(1.06);
+}
+
+.number {
+    position: absolute;
+    bottom: -10px;
+    left: -10px;
+    font-size: 80px;
+    font-weight: bold;
+    color: transparent;
+    -webkit-text-stroke: 2px #fff;
+}
+
+/* ===== MOVIE DETAIL PAGE ===== */
+.movie-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+    background: #000;
+}
+
+.modal-box {
+    width: 800px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.banner {
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(to top, #000, transparent);
+}
+
+.overlay-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 2;
+    color: #fff;
+    max-width: 80%;
+}
+
+.overlay-content h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.tags span {
+    background: #333;
+    padding: 5px 10px;
+    margin-right: 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.overlay-content p {
+    margin: 15px 0;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.play-btn {
+    background: #E50914;
+    border: none;
+    padding: 10px 24px;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.play-btn:hover {
+    background: #c40812;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: white;
+    text-decoration: none;
+    z-index: 3;
+}
+
+/* ===== ADD / EDIT MOVIE FORM ===== */
+.add-movie {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 30px 0 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 700px;
+    margin: 0 auto 40px;
+}
+
+label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+    color: #ccc;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.field {
+    width: 100%;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #E50914;
+}
+
+textarea {
+    height: 100px;
+    resize: none;
+}
+
+.add-btn {
+    width: 130px;
+    padding: 12px;
+    background: #E50914;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.add-btn:hover {
+    background: #c40812;
+}
+
+/* ===== VIEW MOVIES TABLE ===== */
+.view-movie-section {
+    padding: 30px 60px 60px;
+    min-height: 60vh;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.no-movies {
+    text-align: center;
+    font-size: 18px;
+    color: #999;
+    margin-top: 60px;
+}
+
+.no-movies a {
+    color: #E50914;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #222;
+}
+
+.movie-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111;
+}
+
+.movie-table thead {
+    background: #1a1a1a;
+}
+
+.movie-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #E50914;
+    border-bottom: 2px solid #333;
+}
+
+.movie-table td {
+    padding: 12px 18px;
+    font-size: 14px;
+    color: #ccc;
+    border-bottom: 1px solid #222;
+    vertical-align: middle;
+}
+
+.movie-table tbody tr:hover {
+    background: #1a1a1a;
+}
+
+.table-poster {
+    width: 60px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.movie-name {
+    font-weight: 700;
+    color: #fff;
+}
+
+.movie-desc {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 6px 16px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-edit {
+    background: transparent;
+    border: 1px solid #E50914;
+    color: #E50914;
+}
+
+.btn-edit:hover {
+    background: #E50914;
+    color: #fff;
+}
+
+.btn-delete {
+    background: transparent;
+    border: 1px solid #666;
+    color: #999;
+}
+
+.btn-delete:hover {
+    background: #E50914;
+    border-color: #E50914;
+    color: #fff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #000;
+    color: #737373;
+    padding: 60px 160px;
+    border-top: 8px solid #222;
+}
+
+footer .footer {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+footer .footer a {
+    color: #737373;
+    text-decoration: underline;
+}
+
+footer .links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 0;
+    margin-bottom: 30px;
+}
+
+footer .links a {
+    color: #737373;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+footer .foot-lang {
+    background: transparent;
+    border: 1px solid #737373;
+    color: #737373;
+    padding: 8px 18px;
+    font-size: 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-bottom: 24px;
+    display: block;
+}
+
+footer .country {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+footer .recaptcha {
+    font-size: 13px;
+}

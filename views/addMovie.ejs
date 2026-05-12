@@ -1,0 +1,63 @@
+<%- include('header') %>
+
+    <div>
+        <h1 class="add-movie">Add Movie</h1>
+
+        <form action="/insert-movie" method="POST" enctype="multipart/form-data">
+
+            <div class="field">
+                <label>Movie Name</label>
+                <input type="text" name="name" placeholder="Enter movie name">
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Genre</label>
+                    <select name="genre">
+                        <option>Action</option>
+                        <option>Comedy</option>
+                        <option>Drama</option>
+                        <option>Horror</option>
+                        <option>Romance</option>
+                        <option>Thriller</option>
+                        <option>Sci-Fi</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Release Year</label>
+                    <input type="text" name="year" placeholder="e.g. 2024">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Rating</label>
+                <select name="rating">
+                    <option value="1"> 1 - Poor</option>
+                    <option value="2"> 2 - Fair</option>
+                    <option value="3"> 3 - Good</option>
+                    <option value="4"> 4 - Very Good</option>
+                    <option value="5"> 5 - Excellent</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Description</label>
+                <textarea name="description" placeholder="Enter movie description..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Thumbnail Image</label>
+                <input type="file" name="thumbnail">
+            </div>
+
+            <div class="field">
+                <label>Banner Image</label>
+                <input type="file" name="banner">
+            </div>
+
+            <button type="submit" class="add-btn">Add Movie</button>
+        </form>
+    </div>
+
+    <%- include('footer') %>
